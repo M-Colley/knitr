@@ -1,5 +1,9 @@
 # CHANGES IN knitr VERSION 1.54
 
+## BUG FIXES
+
+- `escape = FALSE` in `kable()` now also applies to the `caption` when `x` is a list of data objects (a regression in v1.53). `kables()` gained the argument `escape` for this.
+
 
 # CHANGES IN knitr VERSION 1.53
 

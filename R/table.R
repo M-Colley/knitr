@@ -202,7 +202,7 @@ kable = function(
       col.names = col.names, align = align, caption = NA,
       format.args = format.args, escape = escape, na = na, ...
     )
-    return(kables(res, format, caption, label))
+    return(kables(res, format, caption, label, escape))
   }
 
   caption = kable_caption(label, caption, format, escape)
@@ -307,10 +307,10 @@ kable_format_latex = function(format) {
 
 #' @rdname kable
 #' @export
-kables = function(x, format, caption = NULL, label = NULL) {
+kables = function(x, format, caption = NULL, label = NULL, escape = TRUE) {
   format = kable_format(format)
   format = kable_format_latex(format)
-  caption = kable_caption(label, caption, format)
+  caption = kable_caption(label, caption, format, escape)
   # in case `x` contains kable()s, make sure all kable()s use the same default format
   opts = options(knitr.table.format = format); on.exit(options(opts), add = TRUE)
   if (!inherits(x, 'list')) stop("'x' must be a list (of kable() values)")

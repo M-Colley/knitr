@@ -248,6 +248,22 @@ grepl('\\caption{A & B}', as.character(kable(
 [1] TRUE
 ```
 
+kable() does not escape the caption of a list of tables when escape = FALSE.
+
+```{r}
+d = data.frame(x = 1)
+grepl('\\caption{$x_1$}', as.character(kable(
+  list(d, d), 'latex', caption = '$x_1$', escape = FALSE
+)), fixed = TRUE)
+grepl('<caption><em>x</em></caption>', as.character(kable(
+  list(d, d), 'html', caption = '<em>x</em>', escape = FALSE
+)), fixed = TRUE)
+```
+```
+[1] TRUE
+[1] TRUE
+```
+
 kable(caption.pos = "bottom") places the LaTeX caption after the tabular (#1189).
 
 ```{r}

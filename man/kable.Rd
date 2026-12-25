@@ -20,7 +20,7 @@ kable(
   ...
 )
 
-kables(x, format, caption = NULL, label = NULL)
+kables(x, format, caption = NULL, label = NULL, escape = TRUE)
 }
 \arguments{
 \item{x}{For \code{kable()}, \code{x} is an R object, which is typically a
